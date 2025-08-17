@@ -98,7 +98,8 @@ server:
     enabled: true
     labels: {}
       # traffic: external
-    annotations: {}
+    annotations:
+      nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"
       # |
       # kubernetes.io/ingress.class: nginx
       # kubernetes.io/tls-acme: "true"
@@ -128,8 +129,8 @@ server:
     #       name: ssl-redirect
     #       port:
     #         number: use-annotation
-    tls: []
-    #  - secretName: chart-example-tls
+    tls:
+      - secretName: tls-server
     #    hosts:
     #      - chart-example.local
 
@@ -273,8 +274,8 @@ server:
   # extraEnvironmentVars is a list of extra environment variables to set with the stateful set. These could be
   # used to include variables required for auto-unseal.
   extraEnvironmentVars:
-    VAULT_CACERT: /vault/userconfig/tls-ca/ca.crt
-    # VAULT_CACERT: /vault/userconfig/tls-ca/tls.crt
+    # VAULT_CACERT: /vault/userconfig/tls-ca/ca.crt
+    VAULT_CACERT: /vault/userconfig/tls-ca/tls.crt
   # extraSecretEnvironmentVars is a list of extra environment variables to set with the stateful set.
   # These variables take value from existing Secret objects.
   extraSecretEnvironmentVars: []
@@ -553,7 +554,7 @@ server:
       # Enables Raft integrated storage
       enabled: true
       # Set the Node Raft ID to the name of the pod
-      setNodeId: false
+      setNodeId: true
 
       # Note: Configuration files are stored in ConfigMaps so sensitive data
       # such as passwords should be either mounted through extraSecretEnvironmentVars
@@ -579,31 +580,19 @@ server:
           path = "/vault/data"
           retry_join {
             leader_api_addr = "https://vault-0.vault-internal:8200"
-            leader_ca_cert_file = "/vault/userconfig/tls-ca/ca.crt"
+            leader_ca_cert_file = "/vault/userconfig/tls-ca/tls.crt"
             leader_client_cert_file = "/vault/userconfig/tls-server/tls.crt"
             leader_client_key_file = "/vault/userconfig/tls-server/tls.key"
           }
           retry_join {
             leader_api_addr = "https://vault-1.vault-internal:8200"
-            leader_ca_cert_file = "/vault/userconfig/tls-ca/ca.crt"
+            leader_ca_cert_file = "/vault/userconfig/tls-ca/tls.crt"
             leader_client_cert_file = "/vault/userconfig/tls-server/tls.crt"
             leader_client_key_file = "/vault/userconfig/tls-server/tls.key"
           }
           retry_join {
             leader_api_addr = "https://vault-2.vault-internal:8200"
-            leader_ca_cert_file = "/vault/userconfig/tls-ca/ca.crt"
-            leader_client_cert_file = "/vault/userconfig/tls-server/tls.crt"
-            leader_client_key_file = "/vault/userconfig/tls-server/tls.key"
-          }
-          retry_join {
-            leader_api_addr = "https://vault-3.vault-internal:8200"
-            leader_ca_cert_file = "/vault/userconfig/tls-ca/ca.crt"
-            leader_client_cert_file = "/vault/userconfig/tls-server/tls.crt"
-            leader_client_key_file = "/vault/userconfig/tls-server/tls.key"
-          }
-          retry_join {
-            leader_api_addr = "https://vault-4.vault-internal:8200"
-            leader_ca_cert_file = "/vault/userconfig/tls-ca/ca.crt"
+            leader_ca_cert_file = "/vault/userconfig/tls-ca/tls.crt"
             leader_client_cert_file = "/vault/userconfig/tls-server/tls.crt"
             leader_client_key_file = "/vault/userconfig/tls-server/tls.key"
           }

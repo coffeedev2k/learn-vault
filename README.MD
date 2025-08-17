@@ -29,7 +29,14 @@ cd ..
 kubectl create secret tls tls-server --cert ./pki/server1.crt --key ./pki/server1.key
 kubectl create secret tls tls-ca --cert ./pki/ca.crt --key ./pki/ca.key
 
-
+vault/
+└── userconfig
+    ├── tls-ca
+    │   ├── tls.crt
+    │   └── tls.key
+    └── tls-server
+        ├── tls.crt
+        └── tls.key
 
 helm repo add ingress-nginx-repo https://kubernetes.github.io/ingress-nginx
 
@@ -48,6 +55,15 @@ cat init-result.txt | grep "Key 1" |awk '{print "kubectl exec -it vault-0 -- vau
 cat init-result.txt | grep "Key 2" |awk '{print "kubectl exec -it vault-0 -- vault operator unseal "$4}' | sed -r "s/\x1B\[[0-9;]*[a-zA-Z]//g" | sh
 cat init-result.txt | grep "Key 3" |awk '{print "kubectl exec -it vault-0 -- vault operator unseal "$4}' | sed -r "s/\x1B\[[0-9;]*[a-zA-Z]//g" | sh
 
+
 cat init-result.txt | grep "Key 1" |awk '{print "kubectl exec -it vault-1 -- vault operator unseal "$4}' | sed -r "s/\x1B\[[0-9;]*[a-zA-Z]//g" | sh
 cat init-result.txt | grep "Key 2" |awk '{print "kubectl exec -it vault-1 -- vault operator unseal "$4}' | sed -r "s/\x1B\[[0-9;]*[a-zA-Z]//g" | sh
 cat init-result.txt | grep "Key 3" |awk '{print "kubectl exec -it vault-1 -- vault operator unseal "$4}' | sed -r "s/\x1B\[[0-9;]*[a-zA-Z]//g" | sh
+
+
+cat init-result.txt | grep "Key 1" |awk '{print "kubectl exec -it vault-2 -- vault operator unseal "$4}' | sed -r "s/\x1B\[[0-9;]*[a-zA-Z]//g" | sh
+cat init-result.txt | grep "Key 2" |awk '{print "kubectl exec -it vault-2 -- vault operator unseal "$4}' | sed -r "s/\x1B\[[0-9;]*[a-zA-Z]//g" | sh
+cat init-result.txt | grep "Key 3" |awk '{print "kubectl exec -it vault-2 -- vault operator unseal "$4}' | sed -r "s/\x1B\[[0-9;]*[a-zA-Z]//g" | sh
+
+
+VAULT_SKIP_VERIFY=true VAULT_ADDR=https://vault.localtest.me/ VAULT_TOKEN=$(cat init-result.txt  | grep "Initial Root Token" | cut -f 2 -d":" | tr -d '[:space:]')$ vault  operator raft list-peers
