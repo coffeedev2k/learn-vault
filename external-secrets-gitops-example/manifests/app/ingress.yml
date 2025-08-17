@@ -1,0 +1,35 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: gitops-secrets-service
+  namespace: default
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: gitops-secrets-service.localtest.me
+    http:
+      paths:
+      - backend:
+          service:
+            name: gitops-secrets-service
+            port:
+              number: 8080
+        path: /
+        pathType: Prefix
+  tls:
+  - secretName: tls-server
+
+# ---
+
+# apiVersion: v1
+# kind: Service
+# metadata:
+#   name: gitops-secrets-service
+# spec:
+#   type: ClusterIP
+#   selector:
+#     app: gitops-secrets-app
+#   ports:
+#     - protocol: TCP
+#       port: 8080
+#       targetPort: 8080

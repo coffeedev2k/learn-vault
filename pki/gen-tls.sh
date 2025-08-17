@@ -13,7 +13,7 @@ openssl x509 -days 3650 -req -in ca.csr -signkey ca.key -out ca.crt
 rm -f "server1*"
 openssl genrsa -out server1.key 2048
 openssl req -new -key server1.key -out server1.csr -sha256 -subj "/CN=localhost"
-echo subjectAltName = DNS:vault.localtest.me,DNS:vault-0.vault-internal,DNS:vault-1.vault-internal,DNS:vault-2.vault-internal,DNS:vault,DNS:vault.vault.svc.cluster.local,DNS:vault.vault.svc,DNS:localhost,IP:127.0.0.1 >> server1.cnf
+echo subjectAltName = DNS:vault.default.svc.cluster.local,DNS:vault.localtest.me,DNS:vault-0.vault-internal,DNS:vault-1.vault-internal,DNS:vault-2.vault-internal,DNS:vault,DNS:vault.vault.svc.cluster.local,DNS:vault.vault.svc,DNS:localhost,IP:127.0.0.1 >> server1.cnf
 echo extendedKeyUsage = serverAuth >> server1.cnf
 openssl x509 -days 3650 -req -in server1.csr -CAkey ca.key -CA ca.crt -out server1.crt -CAcreateserial -extfile server1.cnf
 
