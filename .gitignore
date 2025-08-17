@@ -1,0 +1,8 @@
+tmp/
+init-result.txt
+*.crt
+*.csr
+*.key
+*.cnf
+*.crt
+*.crt

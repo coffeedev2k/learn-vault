@@ -1,0 +1,5 @@
+{
+  "data": {
+    "Corefile": ".:53 {\n    errors\n    health\n    ready\n    rewrite stop {\n       name regex (.*)\\.localtest\\.me\\.$ {1}.default.svc.cluster.local\n       answer name (.*)\\.default\\.svc\\.cluster\\.local\\.$ {1}.localtest.me\n    }\n    kubernetes cluster.local in-addr.arpa ip6.arpa {\n      pods insecure\n      fallthrough in-addr.arpa ip6.arpa\n    }\n    hosts /etc/coredns/NodeHosts {\n      ttl 60\n      reload 15s\n      fallthrough\n    }\n    prometheus :9153\n    forward . /etc/resolv.conf\n    cache 30\n    loop\n    reload\n    loadbalance\n    import /etc/coredns/custom/*.override\n}\nimport /etc/coredns/custom/*.server\n"
+  }
+}

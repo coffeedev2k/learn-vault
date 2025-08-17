@@ -1,0 +1,5 @@
+controller:
+  allowSnippetAnnotations: "true"
+  resources: {}
+  admissionWebhooks:
+    enabled: false
