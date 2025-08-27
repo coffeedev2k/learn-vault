@@ -142,3 +142,12 @@ vault write auth/kubernetes/role/demo \
 k apply -f external-secrets-gitops-example/manifests/app/external-secret-db.yml
 
 k apply -f external-secrets-gitops-example/manifests/app/
+
+
+# https://github.com/patsevanton/vault-external-secrets-operator
+
+
+cd tf
+terraform init
+terraform apply -auto-approve
+cd ..
